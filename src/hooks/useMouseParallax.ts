@@ -1,41 +1,57 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { RefObject, useEffect } from "react";
 
-interface MousePosition {
-  x: number;
-  y: number;
-  normalizedX: number;
-  normalizedY: number;
-}
+/**
+ * Updates a DOM element's transform directly via requestAnimationFrame on mousemove
+ * so pointer parallax never triggers React state re-renders.
+ */
+export function useMouseParallax<T extends HTMLElement>(
+  targetRef: RefObject<T | null>,
+  intensity: number = 0.4,
+  maxDisplacementPx: number = 14
+) {
+  useEffect(() => {
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-export function useMouseParallax(intensity: number = 1) {
-  const [mouse, setMouse] = useState<MousePosition>({
-    x: 0,
-    y: 0,
-    normalizedX: 0,
-    normalizedY: 0,
-  });
+    if (prefersReducedMotion) return;
 
-  const handleMouseMove = useCallback(
-    (e: MouseEvent) => {
+    const el = targetRef.current;
+    let rafId: number | null = null;
+    let targetX = 0;
+    let targetY = 0;
+
+    const applyTransform = () => {
+      rafId = null;
+      const currentEl = targetRef.current;
+      if (!currentEl) return;
+      currentEl.style.transform = `translate3d(${targetX.toFixed(2)}px, ${targetY.toFixed(2)}px, 0)`;
+    };
+
+    const handleMouseMove = (e: MouseEvent) => {
       const normalizedX = (e.clientX / window.innerWidth - 0.5) * 2 * intensity;
       const normalizedY = (e.clientY / window.innerHeight - 0.5) * 2 * intensity;
 
-      setMouse({
-        x: e.clientX,
-        y: e.clientY,
-        normalizedX,
-        normalizedY,
-      });
-    },
-    [intensity]
-  );
+      targetX = normalizedX * maxDisplacementPx;
+      targetY = normalizedY * maxDisplacementPx;
 
-  useEffect(() => {
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, [handleMouseMove]);
+      if (rafId === null) {
+        rafId = requestAnimationFrame(applyTransform);
+      }
+    };
 
-  return mouse;
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+
+    return () => {
+      window.removeEventListener("mousemove", handleMouseMove);
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+      }
+      if (el) {
+        el.style.transform = "translate3d(0px, 0px, 0)";
+      }
+    };
+  }, [targetRef, intensity, maxDisplacementPx]);
 }

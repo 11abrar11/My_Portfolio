@@ -1,144 +1,173 @@
 "use client";
 
-import { useRef } from "react";
-import { TECH_STACK } from "@/data/tech-stack";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useState } from "react";
+import {
+  Activity,
+  Box,
+  BrainCircuit,
+  Cpu,
+  Database,
+  GitBranch,
+  GitFork,
+  HardDrive,
+  KeyRound,
+  Layers,
+  Lock,
+  MessageSquare,
+  Network,
+  Route,
+  Server,
+  Sparkles,
+  Terminal,
+  Webhook,
+  Workflow,
+} from "lucide-react";
+import { FallbackIconKind, TECH_CATEGORIES, TechSkill } from "@/data/tech-stack";
 
-gsap.registerPlugin(ScrollTrigger);
+function renderFallbackIcon(kind?: FallbackIconKind) {
+  const cls = "w-4 h-4 text-slate-200";
+  switch (kind) {
+    case "sql":
+    case "neon":
+      return <Database className={cls} strokeWidth={1.75} aria-hidden="true" />;
+    case "api":
+      return <Webhook className={cls} strokeWidth={1.75} aria-hidden="true" />;
+    case "ws":
+      return <Activity className={cls} strokeWidth={1.75} aria-hidden="true" />;
+    case "alembic":
+      return <GitBranch className={cls} strokeWidth={1.75} aria-hidden="true" />;
+    case "ai":
+    case "antigravity":
+    case "aistudio":
+      return <Sparkles className={cls} strokeWidth={1.75} aria-hidden="true" />;
+    case "llm":
+    case "dqn":
+      return <BrainCircuit className={cls} strokeWidth={1.75} aria-hidden="true" />;
+    case "rag":
+      return <Layers className={cls} strokeWidth={1.75} aria-hidden="true" />;
+    case "mcp":
+      return <Workflow className={cls} strokeWidth={1.75} aria-hidden="true" />;
+    case "groq":
+      return <Cpu className={cls} strokeWidth={1.75} aria-hidden="true" />;
+    case "twilio":
+      return (
+        <svg viewBox="0 0 24 24" className={cls} fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5" stroke="currentColor" strokeWidth="2" />
+          <circle cx="9.2" cy="9.2" r="1.5" fill="currentColor" />
+          <circle cx="14.8" cy="9.2" r="1.5" fill="currentColor" />
+          <circle cx="9.2" cy="14.8" r="1.5" fill="currentColor" />
+          <circle cx="14.8" cy="14.8" r="1.5" fill="currentColor" />
+        </svg>
+      );
+    case "baileys":
+      return <MessageSquare className={cls} strokeWidth={1.75} aria-hidden="true" />;
+    case "rbac":
+      return <KeyRound className={cls} strokeWidth={1.75} aria-hidden="true" />;
+    case "rls":
+      return <Lock className={cls} strokeWidth={1.75} aria-hidden="true" />;
+    case "storage":
+      return <HardDrive className={cls} strokeWidth={1.75} aria-hidden="true" />;
+    case "xgboost":
+    case "tree":
+      return <GitFork className={cls} strokeWidth={1.75} aria-hidden="true" />;
+    case "svm":
+      return <Network className={cls} strokeWidth={1.75} aria-hidden="true" />;
+    case "traffic":
+      return <Route className={cls} strokeWidth={1.75} aria-hidden="true" />;
+    case "compose":
+      return <Box className={cls} strokeWidth={1.75} aria-hidden="true" />;
+    default:
+      return <Server className={cls} strokeWidth={1.75} aria-hidden="true" />;
+  }
+}
 
-export function TechStack() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const stickyRef = useRef<HTMLDivElement>(null);
-  const headerRef = useRef<HTMLDivElement>(null);
-  
-  const row1Ref = useRef<HTMLDivElement>(null);
-  const row2Ref = useRef<HTMLDivElement>(null);
-  const row3Ref = useRef<HTMLDivElement>(null);
-  const rowsContainerRef = useRef<HTMLDivElement>(null);
+function TechIcon({ skill }: { skill: TechSkill }) {
+  const [imgFailed, setImgFailed] = useState(false);
 
-  // Split the items into 3 roughly equal rows
-  const itemsPerRow = Math.ceil(TECH_STACK.length / 3);
-  const row1Data = TECH_STACK.slice(0, itemsPerRow);
-  const row2Data = TECH_STACK.slice(itemsPerRow, itemsPerRow * 2);
-  const row3Data = TECH_STACK.slice(itemsPerRow * 2, TECH_STACK.length);
+  if (skill.iconKind) {
+    return renderFallbackIcon(skill.iconKind);
+  }
 
-  // Duplicate items to ensure we don't run out of content while scrubbing
-  const repeatedRow1 = [...row1Data, ...row1Data, ...row1Data];
-  const repeatedRow2 = [...row2Data, ...row2Data, ...row2Data];
-  const repeatedRow3 = [...row3Data, ...row3Data, ...row3Data];
-
-  useGSAP(
-    () => {
-      if (!containerRef.current || !stickyRef.current || !headerRef.current) return;
-
-      // We want Row 1 and 3 to start shifted left so they can pan right.
-      // We want Row 2 to start at 0 so it can pan left.
-      gsap.set(row1Ref.current, { x: "-30%" });
-      gsap.set(row2Ref.current, { x: "0%" });
-      gsap.set(row3Ref.current, { x: "-30%" });
-
-      // Create master timeline scrubbed by scroll
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: "top top",
-          end: "bottom bottom",
-          pin: stickyRef.current,
-          scrub: 1, // Smooth scrub
-        }
-      });
-
-      // The continuous panning (runs the entire scroll duration)
-      // Row 1 goes RIGHT (moves from -30% towards 0%)
-      tl.to(row1Ref.current, {
-        x: "0%",
-        ease: "none",
-        duration: 1
-      }, 0);
-
-      // Row 2 goes LEFT (moves from 0% towards -30%)
-      tl.to(row2Ref.current, {
-        x: "-30%",
-        ease: "none",
-        duration: 1
-      }, 0);
-
-      // Row 3 goes RIGHT (moves from -30% towards 0%)
-      tl.to(row3Ref.current, {
-        x: "0%",
-        ease: "none",
-        duration: 1
-      }, 0);
-
-    },
-    { scope: containerRef }
-  );
+  if (!skill.logoUrl || imgFailed) {
+    return <Terminal className="w-4 h-4 text-slate-200" aria-hidden="true" />;
+  }
 
   return (
-    <section ref={containerRef} id="tech-stack" className="tech-section">
-      {/* Visual Transition from Projects (Ivory) to Cinematic Black */}
-      <div className="tech-top-transition" />
-
-      {/* Cinematic Backlight glow */}
-      <div className="tech-cinematic-glow" />
-
-      {/* Sticky container that holds the screen while we scroll the height */}
-      <div ref={stickyRef} className="tech-sticky">
-        
-        <div ref={headerRef} className="tech-header">
-          <span className="tech-label">Capabilities</span>
-          <h2 className="tech-title">Engineering Stack</h2>
-        </div>
-
-        {/* The 3 Marquee Rows */}
-        <div ref={rowsContainerRef} className="tech-rows-container">
-          
-          {/* ROW 1: Pans Right */}
-          <div className="tech-row" ref={row1Ref}>
-            {repeatedRow1.map((tech, i) => (
-              <TechCard key={`${tech.name}-${i}`} tech={tech} />
-            ))}
-          </div>
-
-          {/* ROW 2: Pans Left */}
-          <div className="tech-row" ref={row2Ref}>
-            {repeatedRow2.map((tech, i) => (
-              <TechCard key={`${tech.name}-${i}`} tech={tech} />
-            ))}
-          </div>
-
-          {/* ROW 3: Pans Right */}
-          <div className="tech-row" ref={row3Ref}>
-            {repeatedRow3.map((tech, i) => (
-              <TechCard key={`${tech.name}-${i}`} tech={tech} />
-            ))}
-          </div>
-
-        </div>
-      </div>
-    </section>
+    /* eslint-disable-next-line @next/next/no-img-element */
+    <img
+      src={skill.logoUrl}
+      alt=""
+      width={16}
+      height={16}
+      loading="lazy"
+      onError={() => setImgFailed(true)}
+      className="tech-chip-img"
+    />
   );
 }
 
-function TechCard({ tech }: { tech: any }) {
+export function TechStack() {
+  const topCategories = TECH_CATEGORIES.slice(0, 2);
+  const bottomCategories = TECH_CATEGORIES.slice(2, 5);
+
   return (
-    <div className="tech-mini-card">
-      <div 
-        className="tech-mini-glow"
-        style={{ "--accent": tech.accentColor } as React.CSSProperties}
-      />
-      <div className="tech-mini-content">
-        <div className="tech-mini-logo-wrap">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={tech.logoUrl} alt={tech.name} className="tech-mini-img" />
-        </div>
-        <div className="tech-mini-text">
-          <h3 className="tech-mini-name">{tech.name}</h3>
-          <span className="tech-mini-category">{tech.category}</span>
+    <section id="tech-stack" className="tech-section">
+      <div className="tech-stage">
+        <div className="tech-container">
+          <div className="tech-header">
+            <span className="tech-label">04 / Core Toolkit &amp; Architecture</span>
+            <h2 className="tech-title">Engineering Tech Stack</h2>
+          </div>
+
+          <div className="tech-bento">
+            <div className="tech-bento-top">
+              {topCategories.map((cat) => (
+                <div key={cat.id} className="tech-group-card">
+                  <div className="tech-group-head">
+                    <span className="tech-group-num">{cat.index}</span>
+                    <h3 className="tech-group-name">{cat.title}</h3>
+                    <span className="tech-group-count">{cat.items.length}</span>
+                  </div>
+
+                  <div className="tech-chip-list">
+                    {cat.items.map((skill) => (
+                      <div key={skill.name} className="tech-chip">
+                        <span className="tech-chip-icon">
+                          <TechIcon skill={skill} />
+                        </span>
+                        <span className="tech-chip-label">{skill.name}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="tech-bento-bottom">
+              {bottomCategories.map((cat) => (
+                <div key={cat.id} className="tech-group-card">
+                  <div className="tech-group-head">
+                    <span className="tech-group-num">{cat.index}</span>
+                    <h3 className="tech-group-name">{cat.title}</h3>
+                    <span className="tech-group-count">{cat.items.length}</span>
+                  </div>
+
+                  <div className="tech-chip-list">
+                    {cat.items.map((skill) => (
+                      <div key={skill.name} className="tech-chip">
+                        <span className="tech-chip-icon">
+                          <TechIcon skill={skill} />
+                        </span>
+                        <span className="tech-chip-label">{skill.name}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

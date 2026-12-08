@@ -1,102 +1,99 @@
-import { 
-  GraduationCap, 
-  Briefcase, 
-  Award, 
-  Bot,
-  BrainCircuit,
-  MessageSquare,
-  BookOpen
-} from "lucide-react";
-import React from "react";
-
-export interface TimelineData {
+export interface ExperienceEntry {
   id: string;
-  year: string;
-  title: string;
-  organization?: string;
-  metrics?: string;
-  description: string;
-  iconName: string;
-  isMajorProject?: boolean;
+  role: string;
+  company: string;
+  period: string;
+  highlights: string[];
+  stack: string[];
 }
 
-export const TIMELINE: TimelineData[] = [
+export interface EducationEntry {
+  id: string;
+  degree: string;
+  institution: string;
+  period: string;
+  metric: string;
+}
+
+export interface CredentialEntry {
+  id: string;
+  title: string;
+  issuer: string;
+  detailLabel: string;
+  detailValue: string;
+}
+
+export const WORK_EXPERIENCE: ExperienceEntry[] = [
   {
-    id: "sslc-2019",
-    year: "2019",
-    title: "SSLC",
-    organization: "New Noble English High School",
-    metrics: "Score: 86.56%",
-    description: "Completed secondary education with a strong academic foundation in mathematics, science, and analytical thinking.",
-    iconName: "BookOpen",
+    id: "pp5-ai-intern",
+    role: "Artificial Intelligence Intern",
+    company: "PP5 Media Solutions",
+    period: "Jun 2026 – Dec 2026",
+    highlights: [
+      "Engineered full-stack software, internal workflow systems, and AI business automation using Python, FastAPI, Next.js, TypeScript, and PostgreSQL.",
+      "Authored Product Requirements Documents (PRDs), Technical Requirements Documents (TRDs), application flow diagrams, and relational database schemas.",
+      "Built and deployed the PP5 Media Solutions website (Next.js, TypeScript, EmailJS, Netlify) along with SMTP international client outreach automation.",
+    ],
+    stack: ["Python", "FastAPI", "Next.js", "TypeScript", "PostgreSQL", "Netlify"],
   },
   {
-    id: "puc-2021",
-    year: "2021",
-    title: "Pre-University (PCMC)",
-    organization: "Physics • Chemistry • Mathematics • Computer Science",
-    metrics: "Score: ~85%",
-    description: "Built strong analytical and logical problem-solving skills while developing an interest in computer science and software development.",
-    iconName: "BookOpen",
+    id: "prinston-ds-intern",
+    role: "Data Science Intern",
+    company: "Prinston Smart Engineers",
+    period: "Jan 2026 – May 2026",
+    highlights: [
+      "Led a 5-intern engineering team building Startup Success Prediction on ~900 U.S. Kaggle startup records.",
+      "Built Python data preprocessing pipelines and evaluated XGBoost, Random Forest, and SVM classifiers.",
+      "Co-developed an interactive Streamlit web application for live inference and model evaluation.",
+    ],
+    stack: ["Python", "XGBoost", "Random Forest", "SVM", "Scikit-learn", "Streamlit"],
   },
-  {
-    id: "btech-2022-2026",
-    year: "2022 – 2026",
-    title: "Bachelor of Technology",
-    organization: "Computer Science & Engineering",
-    metrics: "CGPA: 8.13",
-    description: "Studied computer science with a focus on software engineering, backend development, artificial intelligence, machine learning, databases, and cloud technologies.",
-    iconName: "GraduationCap",
-  },
-  {
-    id: "intern-2026",
-    year: "Jan 2026 – May 2026",
-    title: "Data Science Intern",
-    organization: "Prinston Smart Engineers",
-    metrics: "Duration: 5 Months",
-    description: "Worked on practical Data Science and AI-related projects while gaining industry experience in Python development, machine learning workflows, data processing, and real-world software engineering practices.",
-    iconName: "Briefcase",
-  },
-  {
-    id: "cert-google",
-    year: "May 7, 2026", 
-    title: "Professional Generative AI Certificate",
-    organization: "Google",
-    description: "Completed Google's certification covering modern AI systems, large language models, prompt engineering, responsible AI, and production AI workflows.",
-    iconName: "Award",
-  },
-  {
-    id: "cert-ibm",
-    year: "May 27, 2026", 
-    title: "RAG & Agentic AI Professional Certificate",
-    organization: "IBM",
-    description: "Completed IBM's professional certification covering Retrieval-Augmented Generation (RAG), Agentic AI, vector databases, AI agents, and enterprise AI architectures.",
-    iconName: "Award",
-  },
-  {
-    id: "proj-whatsapp",
-    year: "June 2026",
-    title: "WhatsApp AI Assistant",
-    description: "Designed and built a production-oriented AI-powered WhatsApp assistant featuring Retrieval-Augmented Generation (RAG), intelligent business automation, lead qualification, appointment booking, and knowledge retrieval.",
-    iconName: "MessageSquare",
-    isMajorProject: true,
-  },
-  {
-    id: "proj-voice",
-    year: "July 2026",
-    title: "AI Voice Agent",
-    description: "Designed and developed a real-time conversational AI Voice Agent with streaming speech recognition, large language model integration, natural voice interaction, and production-ready backend architecture.",
-    iconName: "BrainCircuit",
-    isMajorProject: true,
-  }
 ];
 
-export const TIMELINE_ICON_MAP: Record<string, React.FC<any>> = {
-  GraduationCap,
-  Briefcase,
-  Award,
-  Bot,
-  BrainCircuit,
-  MessageSquare,
-  BookOpen
-};
+export const EDUCATION_LIST: EducationEntry[] = [
+  {
+    id: "btech-cse",
+    degree: "B.Tech in Computer Science & Engineering",
+    institution: "HKBK College of Engineering · VTU, Bengaluru",
+    period: "2022 – 2026",
+    metric: "CGPA: 8.13",
+  },
+  {
+    id: "puc-pcmc",
+    degree: "Pre-University (PCMC)",
+    institution: "Falcon PU College",
+    period: "2020 – 2022",
+    metric: "Score: 84%",
+  },
+  {
+    id: "sslc",
+    degree: "Secondary Education (SSLC)",
+    institution: "New Noble English High School",
+    period: "Completed 2020",
+    metric: "Score: 86.56%",
+  },
+];
+
+export const VERIFIED_CREDENTIALS: CredentialEntry[] = [
+  {
+    id: "google-ai-cert",
+    title: "Google AI Professional Certificate",
+    issuer: "Google",
+    detailLabel: "Credential ID",
+    detailValue: "072FTPFQ5F2G",
+  },
+  {
+    id: "ibm-rag-agentic-cert",
+    title: "IBM RAG and Agentic AI Professional Certificate",
+    issuer: "IBM",
+    detailLabel: "Credential ID",
+    detailValue: "7UWVUXOW6YJM",
+  },
+  {
+    id: "duolingo-english",
+    title: "Duolingo English Test",
+    issuer: "Duolingo",
+    detailLabel: "Verified Score",
+    detailValue: "130",
+  },
+];

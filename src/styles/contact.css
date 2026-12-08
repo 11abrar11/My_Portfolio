@@ -1,20 +1,35 @@
 /* =============================================================
-   CONTACT SECTION - CINEMATIC CYBER CARD
+   SECTION 07: LET'S CONNECT — Pitch Obsidian (#030305)
    ============================================================= */
 
 .contact-section {
   position: relative;
-  background-color: #000000;
+  isolation: isolate;
+  overflow-x: clip;
+  background-color: #030305;
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 6rem 1.5rem;
   overflow: hidden;
-  /* Ambient subtle grid */
-  background-image: 
-    linear-gradient(45deg, rgba(255, 255, 255, 0.015) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.015) 75%, rgba(255, 255, 255, 0.015)),
-    linear-gradient(45deg, rgba(255, 255, 255, 0.015) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.015) 75%, rgba(255, 255, 255, 0.015));
+  background-image:
+    linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.015) 25%,
+      transparent 25%,
+      transparent 75%,
+      rgba(255, 255, 255, 0.015) 75%,
+      rgba(255, 255, 255, 0.015)
+    ),
+    linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.015) 25%,
+      transparent 25%,
+      transparent 75%,
+      rgba(255, 255, 255, 0.015) 75%,
+      rgba(255, 255, 255, 0.015)
+    );
   background-size: 60px 60px;
   background-position: 0 0, 30px 30px;
 }
@@ -28,16 +43,14 @@
   justify-content: center;
 }
 
-/* ─── The Cinematic Card ──────────────────────────────────────── */
-
 .contact-ticket {
   width: 100%;
-  background: #121214; /* Deep charcoal matching timeline */
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #0d0e12;
+  border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: 24px;
-  box-shadow: 
-    0 20px 50px rgba(0, 0, 0, 0.8),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
   overflow: hidden;
   position: relative;
 }
@@ -45,9 +58,12 @@
 .contact-ticket::before {
   content: "";
   position: absolute;
-  top: 0; left: 0; right: 0; height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.5), transparent);
-  opacity: 0.5;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.55), transparent);
+  opacity: 0.6;
 }
 
 .contact-ticket-inner {
@@ -61,32 +77,40 @@
   }
 }
 
-/* ─── Left Side: Header ───────────────────────────────── */
-
 .contact-funky-header {
-  padding: 4rem 3rem;
-  background: #0a0a0c; /* Even darker for contrast */
+  padding: 3.5rem 3rem;
+  background: #07080b;
   color: #ffffff;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 @media (min-width: 992px) {
   .contact-funky-header {
     border-bottom: none;
-    border-right: 1px solid rgba(255, 255, 255, 0.05);
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
   }
+}
+
+.contact-eyebrow {
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+  margin-bottom: 1rem;
 }
 
 .contact-funky-title {
   font-family: var(--font-space-grotesk), sans-serif;
-  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-size: clamp(2.8rem, 6.5vw, 5rem);
   font-weight: 800;
-  line-height: 1;
+  line-height: 0.98;
   letter-spacing: -0.03em;
-  margin-bottom: 2rem;
+  margin-bottom: 1.75rem;
   text-transform: uppercase;
   color: #ffffff;
 }
@@ -94,49 +118,45 @@
 .contact-funky-divider {
   width: 60px;
   height: 4px;
-  background: #38bdf8; /* Cyan accent */
-  margin-bottom: 2rem;
+  background: #38bdf8;
+  margin-bottom: 1.75rem;
   border-radius: 2px;
   box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
 }
 
 .contact-funky-sub {
-  font-family: var(--font-space-grotesk), sans-serif;
-  font-size: 1.15rem;
-  font-weight: 400;
-  color: rgba(255, 255, 255, 0.6);
-  margin-bottom: 3rem;
-  line-height: 1.6;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 1.02rem;
+  color: rgba(255, 255, 255, 0.66);
+  margin-bottom: 2.25rem;
+  line-height: 1.65;
 }
 
 .contact-socials {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 0.95rem;
 }
 
 .funky-social-link {
   font-family: var(--font-space-grotesk), sans-serif;
-  font-size: 1.1rem;
+  font-size: 0.95rem;
   font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
   color: #38bdf8;
   text-decoration: none;
   display: inline-block;
-  transition: transform 0.3s ease, color 0.3s ease;
+  transition: transform 0.25s ease, color 0.25s ease;
+  word-break: break-word;
 }
 
 .funky-social-link:hover {
-  transform: translateX(8px);
+  transform: translate3d(6px, 0, 0);
   color: #ffffff;
-  text-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
 }
 
-/* ─── Right Side: Form ────────────────────────────────── */
-
 .contact-funky-form-wrap {
-  padding: 4rem 3rem;
+  padding: 3.5rem 3rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -145,21 +165,21 @@
 .contact-funky-form {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.35rem;
 }
 
 .funky-input-group {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.45rem;
 }
 
 .funky-input-group label {
   font-family: var(--font-space-grotesk), sans-serif;
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.52);
   text-transform: uppercase;
 }
 
@@ -167,29 +187,39 @@
 .funky-input-group textarea {
   width: 100%;
   background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 1rem 1.25rem;
-  font-family: var(--font-space-grotesk), sans-serif;
-  font-size: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  padding: 0.95rem 1.15rem;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 0.96rem;
   color: #ffffff;
-  border-radius: 8px;
-  transition: all 0.3s ease;
+  border-radius: 10px;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
   outline: none;
 }
 
 .funky-input-group input::placeholder,
 .funky-input-group textarea::placeholder {
-  color: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.25);
 }
 
 .funky-input-group input:focus,
 .funky-input-group textarea:focus {
-  background: rgba(255, 255, 255, 0.05);
-  border-color: rgba(56, 189, 248, 0.5);
-  box-shadow: 0 0 15px rgba(56, 189, 248, 0.1);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(56, 189, 248, 0.55);
 }
 
-/* The Submit Button */
+.contact-error-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #fca5a5;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 0.84rem;
+}
 
 .funky-submit-btn {
   display: flex;
@@ -197,61 +227,56 @@
   justify-content: space-between;
   width: 100%;
   background: #38bdf8;
-  color: #000000;
-  padding: 1.1rem 2rem;
+  color: #030305;
+  padding: 1.05rem 1.75rem;
   border: none;
-  border-radius: 8px;
+  border-radius: 10px;
   font-family: var(--font-space-grotesk), sans-serif;
-  font-size: 1.1rem;
+  font-size: 1rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   cursor: pointer;
-  margin-top: 1rem;
-  transition: all 0.3s ease;
+  margin-top: 0.4rem;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-.funky-submit-btn:hover {
+.funky-submit-btn:hover:not(:disabled) {
   background: #7dd3fc;
-  box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+  box-shadow: 0 0 24px rgba(56, 189, 248, 0.35);
 }
 
 .funky-submit-btn:disabled {
-  opacity: 0.7;
+  opacity: 0.65;
   cursor: not-allowed;
 }
 
-/* Success State */
 .contact-success-funky {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  height: 100%;
+  min-height: 280px;
 }
 
 .contact-success-funky h3 {
   font-family: var(--font-space-grotesk), sans-serif;
-  font-size: 3rem;
+  font-size: 2.75rem;
   font-weight: 800;
   color: #ffffff;
-  margin-bottom: 1rem;
+  margin-bottom: 0.65rem;
 }
 
 .contact-success-funky p {
   font-family: var(--font-space-grotesk), sans-serif;
-  font-size: 1.25rem;
-  color: rgba(255, 255, 255, 0.7);
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.72);
 }
 
-/* Responsive tweaks */
 @media (max-width: 768px) {
   .contact-funky-header,
   .contact-funky-form-wrap {
-    padding: 2.5rem 1.5rem;
-  }
-  .contact-funky-title {
-    font-size: 3.5rem;
+    padding: 2.25rem 1.5rem;
   }
 }

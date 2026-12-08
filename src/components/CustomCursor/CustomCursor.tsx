@@ -1,61 +1,59 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, useMotionValue, useSpring } from "framer-motion";
 
 export function CustomCursor() {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const dotX = useMotionValue(-100);
+  const dotY = useMotionValue(-100);
+  const glowX = useMotionValue(-100);
+  const glowY = useMotionValue(-100);
+
+  const springGlowX = useSpring(glowX, { stiffness: 180, damping: 22, mass: 0.45 });
+  const springGlowY = useSpring(glowY, { stiffness: 180, damping: 22, mass: 0.45 });
+
   const [isHovering, setIsHovering] = useState(false);
+  const hoveringRef = useRef(false);
 
   useEffect(() => {
     const updateMousePosition = (e: MouseEvent) => {
-      setMousePosition({ x: e.clientX, y: e.clientY });
+      dotX.set(e.clientX - 4);
+      dotY.set(e.clientY - 4);
+      glowX.set(e.clientX - 20);
+      glowY.set(e.clientY - 20);
     };
 
     const handleMouseOver = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
-      if (
-        target.tagName.toLowerCase() === "a" ||
-        target.tagName.toLowerCase() === "button" ||
-        target.closest("a") ||
-        target.closest("button")
-      ) {
-        setIsHovering(true);
-      } else {
-        setIsHovering(false);
+      const target = e.target as HTMLElement | null;
+      const nextHover = Boolean(target?.closest("a, button"));
+      if (nextHover !== hoveringRef.current) {
+        hoveringRef.current = nextHover;
+        setIsHovering(nextHover);
       }
     };
 
-    window.addEventListener("mousemove", updateMousePosition);
-    window.addEventListener("mouseover", handleMouseOver);
+    window.addEventListener("mousemove", updateMousePosition, { passive: true });
+    window.addEventListener("mouseover", handleMouseOver, { passive: true });
 
     return () => {
       window.removeEventListener("mousemove", updateMousePosition);
       window.removeEventListener("mouseover", handleMouseOver);
     };
-  }, []);
+  }, [dotX, dotY, glowX, glowY]);
 
   return (
     <>
-      {/* Small dot exactly at cursor */}
       <motion.div
         className="custom-cursor-dot"
-        animate={{
-          x: mousePosition.x - 4,
-          y: mousePosition.y - 4,
-          scale: isHovering ? 1.5 : 1,
-        }}
-        transition={{ type: "tween", ease: "backOut", duration: 0.15 }}
+        style={{ x: dotX, y: dotY }}
+        animate={{ scale: isHovering ? 1.5 : 1 }}
+        transition={{ duration: 0.15, ease: "easeOut" }}
       />
-      {/* Larger glowing trail */}
       <motion.div
         className="custom-cursor-glow"
-        animate={{
-          x: mousePosition.x - 20,
-          y: mousePosition.y - 20,
-          scale: isHovering ? 1.5 : 1,
-        }}
-        transition={{ type: "spring", stiffness: 150, damping: 20, mass: 0.5 }}
+        style={{ x: springGlowX, y: springGlowY }}
+        animate={{ scale: isHovering ? 1.5 : 1 }}
+        transition={{ duration: 0.2, ease: "easeOut" }}
       />
     </>
   );

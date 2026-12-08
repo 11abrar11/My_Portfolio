@@ -29,21 +29,34 @@ const hallrack = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.mohammedabrarhussain.com"),
-  title: "Mohammed Abrar Hussain | AI Engineer & Developer",
-  description: "Portfolio of Mohammed Abrar Hussain, building production-ready AI systems, automated workflows, and full-stack applications.",
-  keywords: ["AI Engineer", "Software Developer", "Full Stack", "Next.js", "Mohammed Abrar Hussain", "11abrar11", "Machine Learning", "Portfolio"],
+  title: "Mohammed Abrar Hussain | AI & Software Engineer",
+  description:
+    "Portfolio of Mohammed Abrar Hussain — building end-to-end AI products from PRD to live deployment, combining product engineering, full-stack systems, and LLM orchestration.",
+  keywords: [
+    "AI Engineer",
+    "Software Engineer",
+    "Full Stack",
+    "Next.js",
+    "FastAPI",
+    "Mohammed Abrar Hussain",
+    "11abrar11",
+    "LLM Orchestration",
+    "Portfolio",
+  ],
   authors: [{ name: "Mohammed Abrar Hussain" }],
   openGraph: {
-    title: "Mohammed Abrar Hussain | AI Engineer",
-    description: "Premium 3D Interactive AI Engineer Portfolio",
+    title: "Mohammed Abrar Hussain | AI & Software Engineer",
+    description:
+      "Building end-to-end AI products from PRD to live deployment—combining product engineering, full-stack systems, and LLM orchestration.",
     type: "website",
-    url: "https://www.mohammedabrarhussain.com", 
+    url: "https://www.mohammedabrarhussain.com",
     siteName: "Mohammed Abrar Hussain Portfolio",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mohammed Abrar Hussain | AI Engineer",
-    description: "Premium 3D Interactive AI Engineer Portfolio",
+    title: "Mohammed Abrar Hussain | AI & Software Engineer",
+    description:
+      "Building end-to-end AI products from PRD to live deployment.",
   },
 };
 
@@ -55,9 +68,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${manrope.variable} ${cormorant.variable} ${hallrack.variable} h-full antialiased dark`}
+      className={`${spaceGrotesk.variable} ${manrope.variable} ${cormorant.variable} ${hallrack.variable} antialiased dark`}
     >
-      <body className="min-h-full flex flex-col font-sans selection:bg-blue-500/30">
+      <body className="min-h-screen flex flex-col font-sans selection:bg-blue-500/30">
         <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>

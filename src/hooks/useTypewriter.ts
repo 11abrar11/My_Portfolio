@@ -1,18 +1,15 @@
 /**
- * useTypewriter — streams text character by character, simulating a human typing.
- * 
- * - Realistic variable speed (faster on common characters, slight pause at punctuation)
- * - Returns the current visible string + a boolean `done`
- * - Calls onComplete when finished
+ * useTypewriter — streams text character by character, simulating human typing
+ * without triggering synchronous setState inside effects.
  */
 
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef } from "react";
 
 interface TypewriterOptions {
   text: string;
-  baseSpeed?: number;       // ms per character (base)
-  enabled?: boolean;        // start typing?
-  onComplete?: () => void;
+  baseSpeed?: number;
+  enabled?: boolean;
+  onComplete?: (completedText: string) => void;
 }
 
 interface TypewriterState {
@@ -26,57 +23,61 @@ export function useTypewriter({
   enabled = true,
   onComplete,
 }: TypewriterOptions): TypewriterState {
-  const [displayed, setDisplayed] = useState("");
-  const [done, setDone] = useState(false);
-  const indexRef = useRef(0);
+  const [progress, setProgress] = useState<{ sourceText: string; count: number }>({
+    sourceText: "",
+    count: 0,
+  });
+
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const onCompleteRef = useRef(onComplete);
-  onCompleteRef.current = onComplete;
-
-  const reset = useCallback(() => {
-    if (timerRef.current) clearTimeout(timerRef.current);
-    indexRef.current = 0;
-    setDisplayed("");
-    setDone(false);
-  }, []);
 
   useEffect(() => {
-    reset();
-  }, [text, reset]);
+    onCompleteRef.current = onComplete;
+  }, [onComplete]);
 
   useEffect(() => {
     if (!enabled || !text) return;
 
+    let index = 0;
+
     function tick() {
-      const i = indexRef.current;
-      if (i >= text.length) {
-        setDone(true);
-        onCompleteRef.current?.();
+      if (index >= text.length) {
+        onCompleteRef.current?.(text);
         return;
       }
 
-      const char = text[i];
-      setDisplayed(text.slice(0, i + 1));
-      indexRef.current = i + 1;
+      const nextIndex = index + 1;
+      const char = text[index];
+      index = nextIndex;
 
-      // Variable speed: pause slightly at sentence-ending punctuation
+      setProgress({ sourceText: text, count: nextIndex });
+
       let delay = baseSpeed;
       if (char === "." || char === "!" || char === "?") delay = baseSpeed * 8;
       else if (char === "," || char === ":" || char === ";") delay = baseSpeed * 4;
       else if (char === "\n") delay = baseSpeed * 3;
       else if (char === " ") delay = baseSpeed * 0.6;
-      // Slight random jitter for human feel
       delay += (Math.random() - 0.5) * baseSpeed * 0.4;
 
       timerRef.current = setTimeout(tick, Math.max(4, delay));
     }
 
-    timerRef.current = setTimeout(tick, 80); // initial pause before typing starts
+    timerRef.current = setTimeout(tick, 80);
 
     return () => {
-      if (timerRef.current) clearTimeout(timerRef.current);
+      if (timerRef.current) {
+        clearTimeout(timerRef.current);
+        timerRef.current = null;
+      }
     };
   }, [text, baseSpeed, enabled]);
 
-  return { displayed, done };
+  if (!enabled || !text || progress.sourceText !== text) {
+    return { displayed: "", done: false };
+  }
+
+  return {
+    displayed: text.slice(0, progress.count),
+    done: progress.count >= text.length,
+  };
 }
