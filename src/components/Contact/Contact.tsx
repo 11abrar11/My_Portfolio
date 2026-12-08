@@ -3,9 +3,66 @@
 import { useRef, useState } from "react";
 import { AlertCircle, ArrowRight, CheckCircle2 } from "lucide-react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Footer } from "@/components/Footer/Footer";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export function Contact() {
+  const sectionRef = useRef<HTMLElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLDivElement>(null);
+  const formWrapRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add("(min-width: 1024px)", () => {
+        if (!sectionRef.current || !containerRef.current) return;
+
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 65%",
+            end: "bottom bottom",
+            scrub: 0.45,
+          },
+        });
+
+        tl.fromTo(
+          containerRef.current,
+          { opacity: 0.25, y: 36, scale: 0.96 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power2.out" },
+          0
+        );
+
+        if (headerRef.current && formWrapRef.current) {
+          tl.fromTo(
+            [headerRef.current, formWrapRef.current],
+            { opacity: 0.45, y: 18 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.35,
+              stagger: 0.12,
+              ease: "power2.out",
+            },
+            0.12
+          );
+        }
+
+        return () => {
+          tl.scrollTrigger?.kill();
+          tl.kill();
+        };
+      });
+
+      return () => mm.revert();
+    },
+    { scope: sectionRef }
+  );
 
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -73,20 +130,22 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="contact-section">
-      <div
-        ref={containerRef}
-        className="contact-container"
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-      >
-        <motion.div
-          className="contact-ticket"
-          style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
+    <section ref={sectionRef} id="contact" className="contact-section">
+      {/* Desktop CSS sticky stage so the final section pauses and holds cleanly with the footer */}
+      <div className="contact-stage">
+        <div
+          ref={containerRef}
+          className="contact-container"
+          onMouseMove={handleMouseMove}
+          onMouseLeave={handleMouseLeave}
         >
-          <div className="contact-ticket-inner">
-            {/* Left Header Side */}
-            <div className="contact-funky-header">
+          <motion.div
+            className="contact-ticket"
+            style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
+          >
+            <div className="contact-ticket-inner">
+              {/* Left Header Side */}
+              <div ref={headerRef} className="contact-funky-header">
               <span className="contact-eyebrow">07 / Let&apos;s Connect</span>
               <h2 className="contact-funky-title">
                 SAY
@@ -133,7 +192,7 @@ export function Contact() {
             </div>
 
             {/* Right Form Side */}
-            <div className="contact-funky-form-wrap">
+            <div ref={formWrapRef} className="contact-funky-form-wrap">
               {isSubmitted ? (
                 <motion.div
                   initial={{ opacity: 0, scale: 0.88 }}
@@ -179,7 +238,7 @@ export function Contact() {
                       name="message"
                       required
                       placeholder="What are we building?"
-                      rows={4}
+                      rows={3}
                       className="resize-none"
                     />
                   </div>
@@ -206,6 +265,9 @@ export function Contact() {
             </div>
           </div>
         </motion.div>
+      </div>
+
+      <Footer />
       </div>
     </section>
   );

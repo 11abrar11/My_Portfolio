@@ -5,7 +5,6 @@ import { TechStack } from "@/components/TechStack/TechStack";
 import { Timeline } from "@/components/Timeline/Timeline";
 import { HowIWork } from "@/components/Process/HowIWork";
 import { Contact } from "@/components/Contact/Contact";
-import { Footer } from "@/components/Footer/Footer";
 import { Navbar } from "@/components/Navbar/Navbar";
 import { CustomCursor } from "@/components/CustomCursor/CustomCursor";
 
@@ -21,7 +20,6 @@ export default function Home() {
       <Timeline />
       <HowIWork />
       <Contact />
-      <Footer />
     </main>
   );
 }

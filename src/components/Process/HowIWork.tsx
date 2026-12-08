@@ -16,6 +16,8 @@ function clamp01(value: number): number {
 export function HowIWork() {
   const sectionRef = useRef<HTMLElement>(null);
   const flowRef = useRef<HTMLDivElement>(null);
+  const row1Ref = useRef<HTMLDivElement>(null);
+  const row2Ref = useRef<HTMLDivElement>(null);
   const serpentineSvgRef = useRef<SVGSVGElement>(null);
   const serpentineTrackRef = useRef<SVGPathElement>(null);
   const serpentineGlowRef = useRef<SVGPathElement>(null);
@@ -72,6 +74,8 @@ export function HowIWork() {
           const rNode6 = node6.getBoundingClientRect();
           const rNum5 = num5.getBoundingClientRect();
           const rNum6 = num6.getBoundingClientRect();
+          const rRow1 = row1Ref.current?.getBoundingClientRect() ?? rNode5;
+          const rRow2 = row2Ref.current?.getBoundingClientRect() ?? rNode6;
 
           const x1 = rNum5.right - flowRect.left + 14;
           const y1 = rNum5.top + rNum5.height / 2 - flowRect.top;
@@ -80,7 +84,8 @@ export function HowIWork() {
 
           const gxR = Math.min(w - 4, rNode5.right - flowRect.left + 18);
           const gxL = Math.max(4, rNode6.left - flowRect.left - 22);
-          const midY = (rNode5.bottom + rNode6.top) / 2 - flowRect.top;
+          // Center horizontal return bar halfway between Row 1's tallest bottom and Row 2's top
+          const midY = (rRow1.bottom + rRow2.top) / 2 - flowRect.top;
           const r = 10;
 
           const pathD = [
@@ -189,7 +194,7 @@ export function HowIWork() {
             trigger: sectionRef.current,
             start: "top top",
             end: "bottom bottom",
-            scrub: 0.3,
+            scrub: 0.55,
           },
           onUpdate: () => {
             updateVisualState(proxy.step);
@@ -243,7 +248,7 @@ export function HowIWork() {
             </svg>
 
             {/* Row 1: 01 -> 05 */}
-            <div className="process-row">
+            <div ref={row1Ref} className="process-row">
               {row1.map((item, idx) => (
                 <div
                   key={item.step}
@@ -307,7 +312,7 @@ export function HowIWork() {
             </div>
 
             {/* Row 2: 06 -> 10 */}
-            <div className="process-row">
+            <div ref={row2Ref} className="process-row">
               {row2.map((item, idx) => {
                 const globalIdx = idx + 5;
                 return (

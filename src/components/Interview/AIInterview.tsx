@@ -258,7 +258,7 @@ export function AIInterview() {
                   />
                 </div>
                 <span>Abrar AI</span>
-                <span className="interview-chrome-subtitle">• Gemini 2.5 Flash</span>
+                <span className="interview-chrome-subtitle">• Gemini 3.5 Flash Lite</span>
               </div>
               <div className="interview-status-badge">
                 <span className="interview-status-dot" />

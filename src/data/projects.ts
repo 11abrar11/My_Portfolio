@@ -235,20 +235,20 @@ export const PROJECTS: ProjectData[] = [
     date: "Jun 2026",
     status: "Live",
     summary:
-      "High-craft 60fps portfolio combining Next.js 16, GSAP ScrollTrigger, Framer Motion, Lenis smooth scroll, and a live Gemini 2.5 Flash AI Interview.",
-    metricBadge: "60fps GSAP + Gemini 2.5",
+      "High-craft 60fps portfolio combining Next.js 16, GSAP ScrollTrigger, Framer Motion, Lenis smooth scroll, and a live Gemini 3.5 Flash Lite AI Interview.",
+    metricBadge: "60fps GSAP + Gemini 3.5",
     overview:
-      "Engineered mohammedabrarhussain.com from scratch using Next.js, TypeScript, Tailwind CSS v4, GSAP ScrollTrigger, Framer Motion, Lenis smooth scroll, and a server-side Gemini 2.5 Flash Route Handler grounded on verified engineering specs.",
+      "Engineered mohammedabrarhussain.com from scratch using Next.js, TypeScript, Tailwind CSS v4, GSAP ScrollTrigger, Framer Motion, Lenis smooth scroll, and a server-side Gemini 3.5 Flash Lite Route Handler grounded on verified engineering specs.",
     metrics: [
       { label: "Architecture", detail: "7-section alternating color rhythm" },
-      { label: "AI Backend", detail: "Multi-turn Gemini 2.5 Flash Route Handler" },
+      { label: "AI Backend", detail: "Multi-turn Gemini 3.5 Flash Lite Route Handler" },
       { label: "Motion Engine", detail: "Lenis + GSAP ScrollTrigger at 60fps" },
     ],
     archNodes: [
       "Next.js 16 + TS",
       "Lenis + GSAP Sync",
       "Framer Motion UI",
-      "Gemini 2.5 Route",
+      "Gemini 3.5 Route",
     ],
     tech: [
       "Next.js",

@@ -108,8 +108,98 @@ function buildGeminiContents(messages: IncomingMessage[]): GeminiContent[] {
   return contents;
 }
 
+const PRIMARY_MODEL = process.env.GEMINI_MODEL?.trim() || "gemini-3.5-flash-lite";
+const MODEL_CANDIDATES = Array.from(
+  new Set([PRIMARY_MODEL, "gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3.8-flash"])
+);
+const RETRYABLE_STATUSES = new Set([404, 429, 500, 502, 503, 504]);
+
+interface GeminiAttemptResult {
+  ok: boolean;
+  reply?: string;
+  status: number;
+  detail?: string;
+  retryable: boolean;
+}
+
+/**
+ * Call a single Gemini generateContent model with a bounded timeout and
+ * non-thought text extraction tailored for Gemini 3 reasoning responses.
+ */
+async function callGeminiModel(
+  model: string,
+  apiKey: string,
+  contents: GeminiContent[]
+): Promise<GeminiAttemptResult> {
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+    model
+  )}:generateContent`;
+
+  try {
+    const geminiRes = await fetch(endpoint, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-goog-api-key": apiKey,
+      },
+      body: JSON.stringify({
+        systemInstruction: {
+          parts: [{ text: SYSTEM_INSTRUCTION }],
+        },
+        contents,
+        generationConfig: {
+          maxOutputTokens: 1024,
+          thinkingConfig: {
+            thinkingLevel: "low",
+          },
+        },
+      }),
+      signal: AbortSignal.timeout(12000),
+    });
+
+    if (!geminiRes.ok) {
+      const errorText = await geminiRes.text();
+      return {
+        ok: false,
+        status: geminiRes.status,
+        detail: errorText.slice(0, 300),
+        retryable: RETRYABLE_STATUSES.has(geminiRes.status),
+      };
+    }
+
+    const data = (await geminiRes.json()) as {
+      candidates?: Array<{
+        content?: {
+          parts?: Array<{ text?: string; thought?: boolean }>;
+        };
+      }>;
+    };
+
+    const rawText =
+      data.candidates?.[0]?.content?.parts
+        ?.filter((part) => !part.thought)
+        .map((part) => part.text ?? "")
+        .join("") ?? "";
+
+    const reply = sanitizeReply(rawText);
+    if (!reply) {
+      return {
+        ok: false,
+        status: 502,
+        detail: "Gemini returned an empty response.",
+        retryable: true,
+      };
+    }
+
+    return { ok: true, reply, status: 200, retryable: false };
+  } catch (error) {
+    const detail = error instanceof Error ? error.message : "Network error reaching Gemini API.";
+    return { ok: false, status: 504, detail, retryable: true };
+  }
+}
+
 export async function POST(request: Request) {
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (!apiKey) {
     return NextResponse.json(
       { error: "GEMINI_API_KEY is not configured on the server." },
@@ -144,66 +234,24 @@ export async function POST(request: Request) {
     );
   }
 
-  try {
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(
-      apiKey
-    )}`;
+  let lastFailure: GeminiAttemptResult | null = null;
 
-    const geminiRes = await fetch(endpoint, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        systemInstruction: {
-          parts: [{ text: SYSTEM_INSTRUCTION }],
-        },
-        contents,
-        generationConfig: {
-          temperature: 0.35,
-          maxOutputTokens: 512,
-        },
-      }),
-    });
-
-    if (!geminiRes.ok) {
-      const errorText = await geminiRes.text();
-      return NextResponse.json(
-        {
-          error: `Gemini API request failed (${geminiRes.status}).`,
-          detail: errorText.slice(0, 300),
-        },
-        { status: 502 }
-      );
+  for (const model of MODEL_CANDIDATES) {
+    const result = await callGeminiModel(model, apiKey, contents);
+    if (result.ok && result.reply) {
+      return NextResponse.json({ reply: result.reply, model });
     }
-
-    const data = (await geminiRes.json()) as {
-      candidates?: Array<{
-        content?: {
-          parts?: Array<{ text?: string }>;
-        };
-      }>;
-    };
-
-    const rawText =
-      data.candidates?.[0]?.content?.parts
-        ?.map((part) => part.text ?? "")
-        .join("") ?? "";
-
-    const reply = sanitizeReply(rawText);
-    if (!reply) {
-      return NextResponse.json(
-        { error: "Gemini returned an empty response." },
-        { status: 502 }
-      );
+    lastFailure = result;
+    if (!result.retryable) {
+      break;
     }
-
-    return NextResponse.json({ reply });
-  } catch (error) {
-    console.error("Interview API error:", error);
-    return NextResponse.json(
-      { error: "Failed to reach Gemini API." },
-      { status: 500 }
-    );
   }
+
+  return NextResponse.json(
+    {
+      error: `Gemini API request failed (${lastFailure?.status ?? 502}).`,
+      detail: lastFailure?.detail ?? "Upstream service unavailable.",
+    },
+    { status: 502 }
+  );
 }

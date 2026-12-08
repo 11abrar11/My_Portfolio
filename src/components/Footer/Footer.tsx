@@ -1,6 +1,6 @@
 export function Footer() {
   return (
-    <footer className="w-full bg-[#030305] py-8 px-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-center gap-2 text-center">
+    <footer className="w-full bg-[#030305]/90 py-4 px-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-center gap-2 text-center shrink-0">
       <p className="text-white/45 text-[13px] font-sans font-medium">
         Designed and engineered by Mohammed Abrar Hussain &copy; 2026
       </p>
