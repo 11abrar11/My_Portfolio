@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { useLenis } from "lenis/react";
 import { useGSAP } from "@gsap/react";
@@ -11,7 +12,7 @@ import { DEFAULT_GITHUB_URL, PROJECTS, ProjectData } from "@/data/projects";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const CARD_STEP = 250;
+const CARD_STEP = 286;
 
 function statusClassName(status: ProjectData["status"]): string {
   switch (status) {
@@ -177,7 +178,7 @@ export function ProjectStack() {
               </button>
             </div>
 
-            {/* Center Column: Moving Vertical Stack of 12 Dark Cards */}
+            {/* Center Column: Moving Vertical Stack of 12 Thumbnail Showcase Cards */}
             <div className="projects-center-col">
               <div className="projects-deck-viewport">
                 {PROJECTS.map((project, i) => (
@@ -191,6 +192,18 @@ export function ProjectStack() {
                     className="project-deck-card text-left"
                     aria-label={`Open details for ${project.title}`}
                   >
+                    <div className="project-deck-media">
+                      <Image
+                        src={project.thumbnail}
+                        alt={`${project.title} preview`}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 580px"
+                        className="project-deck-thumb-img"
+                        priority={i < 3}
+                      />
+                      <div className="project-deck-scrim" aria-hidden="true" />
+                    </div>
+
                     <div className="project-deck-card-top">
                       <span className="project-deck-index">
                         {String(i + 1).padStart(2, "0")}
@@ -198,28 +211,29 @@ export function ProjectStack() {
                       <span className="project-deck-date">{project.date}</span>
                     </div>
 
-                    <div className="project-deck-card-main">
-                      <span className="project-deck-category">{project.category}</span>
-                      <h3 className="project-deck-title">{project.title}</h3>
-                      <p className="project-deck-summary">{project.summary}</p>
-                    </div>
-
-                    <div className="project-deck-card-bottom">
-                      <div className="project-deck-pills">
-                        {project.tech.slice(0, 4).map((t) => (
-                          <span key={t} className="project-deck-pill">
-                            {t}
-                          </span>
-                        ))}
-                        {project.tech.length > 4 && (
-                          <span className="project-deck-pill">
-                            +{project.tech.length - 4}
-                          </span>
-                        )}
+                    <div className="project-deck-overlay-footer">
+                      <div className="project-deck-caption">
+                        <span className="project-deck-category">{project.category}</span>
+                        <h3 className="project-deck-title">{project.title}</h3>
                       </div>
-                      <span className="project-deck-open">
-                        Inspect <ArrowUpRight className="w-3.5 h-3.5" />
-                      </span>
+
+                      <div className="project-deck-card-bottom">
+                        <div className="project-deck-pills">
+                          {project.tech.slice(0, 3).map((t) => (
+                            <span key={t} className="project-deck-pill">
+                              {t}
+                            </span>
+                          ))}
+                          {project.tech.length > 3 && (
+                            <span className="project-deck-pill">
+                              +{project.tech.length - 3}
+                            </span>
+                          )}
+                        </div>
+                        <span className="project-deck-open">
+                          Inspect <ArrowUpRight className="w-3.5 h-3.5" />
+                        </span>
+                      </div>
                     </div>
                   </button>
                 ))}
@@ -258,6 +272,15 @@ export function ProjectStack() {
                 onClick={() => setSelectedProject({ project, index: i })}
                 className="project-mobile-card text-left"
               >
+                <div className="project-mobile-thumb">
+                  <Image
+                    src={project.thumbnail}
+                    alt={`${project.title} preview`}
+                    fill
+                    sizes="(max-width: 1024px) 92vw, 480px"
+                    className="object-cover"
+                  />
+                </div>
                 <div className="project-deck-card-top">
                   <span className="project-deck-index">
                     {String(i + 1).padStart(2, "0")} / 12
@@ -331,6 +354,15 @@ export function ProjectStack() {
               </div>
 
               <div className="project-modal-body" data-lenis-prevent="true">
+                <div className="project-modal-banner">
+                  <Image
+                    src={selectedProject.project.thumbnail}
+                    alt={`${selectedProject.project.title} architecture visual`}
+                    fill
+                    sizes="(max-width: 820px) 92vw, 720px"
+                    className="object-cover"
+                  />
+                </div>
                 <p className="project-modal-category">
                   {selectedProject.project.category}
                 </p>

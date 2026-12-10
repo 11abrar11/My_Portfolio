@@ -125,7 +125,7 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: clamp(3.35rem, 6vh, 4.75rem);
+    gap: clamp(3.75rem, 7.2vh, 5.25rem);
     padding: 0 2.25rem;
   }
 }
@@ -151,7 +151,15 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 0.45rem;
-  will-change: opacity, transform;
+  will-change: opacity;
+}
+
+.process-step-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.42rem;
+  will-change: transform;
 }
 
 .process-step-col.is-hidden-step {
@@ -206,9 +214,10 @@
 .process-inline-head {
   display: inline-flex;
   align-items: center;
-  margin-left: -3px;
+  margin-left: -6.5px;
   flex-shrink: 0;
-  opacity: 0.15;
+  opacity: 0.2;
+  filter: drop-shadow(0 0 5px rgba(217, 185, 126, 0.55));
 }
 
 .process-arrow-track {

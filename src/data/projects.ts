@@ -11,6 +11,7 @@ export interface ProjectData {
   category: string;
   date: string;
   status: ProjectStatus;
+  thumbnail: string;
   summary: string;
   metricBadge: string;
   overview: string;
@@ -30,6 +31,7 @@ export const PROJECTS: ProjectData[] = [
     category: "Serverless AI Creative Studio",
     date: "Dec 2026",
     status: "Live",
+    thumbnail: "/projects/studiospark.jpg",
     summary:
       "Serverless AI YouTube Creative Studio turning a creator brief into 5 titles, SEO metadata, and 3 AI thumbnails with canvas editing & ZIP export at zero GPU cost.",
     metricBadge: "Zero GPU / Server Cost",
@@ -62,6 +64,7 @@ export const PROJECTS: ProjectData[] = [
     category: "Real-Time Conversational Voice System",
     date: "Jul – Aug 2026",
     status: "Completed",
+    thumbnail: "/projects/ai-voice-agent.jpg",
     summary:
       "Sub-2s conversational phone AI cutting LLM prompt tokens by 70% (5,000 → 1,500) with OTP verification and idempotent Neon PostgreSQL lead upserts.",
     metricBadge: "70% Token Reduction · <2s Latency",
@@ -96,6 +99,7 @@ export const PROJECTS: ProjectData[] = [
     category: "Enterprise RAG on Messaging Rails",
     date: "Jun – Jul 2026",
     status: "Completed",
+    thumbnail: "/projects/whatsapp-ai-assistant.jpg",
     summary:
       "Production WhatsApp automation agent running hybrid semantic + keyword RAG over 7 company docs with 4 automated workflows and <2s reply latency.",
     metricBadge: "<2s Reply · 4 Workflows",
@@ -128,6 +132,7 @@ export const PROJECTS: ProjectData[] = [
     category: "Multi-Tenant Agency Operations Platform",
     date: "Sep 2026 – Present",
     status: "Ongoing",
+    thumbnail: "/projects/pp5-workflow-portal.jpg",
     summary:
       "Multi-tenant agency platform with 8 organizational roles, RBAC + Row-Level Security (RLS), request lifecycles, QA reviews, R2 file workflows, and time tracking.",
     metricBadge: "8 Roles · RBAC + RLS",
@@ -162,6 +167,7 @@ export const PROJECTS: ProjectData[] = [
     category: "Outbound Outreach Engine",
     date: "Oct 2026",
     status: "Completed",
+    thumbnail: "/projects/pp5-client-acquisition.jpg",
     summary:
       "Python & Streamlit SMTP outreach pipeline processing CSV prospect lists into personalized HTML emails with email-keyed duplicate prevention.",
     metricBadge: "Email-Keyed Deduplication",
@@ -186,6 +192,7 @@ export const PROJECTS: ProjectData[] = [
     category: "MCP Prospecting Workflow",
     date: "Nov 2026",
     status: "Completed",
+    thumbnail: "/projects/pp5-bridge-mcp.jpg",
     summary:
       "Local Model Context Protocol (MCP) workflow connecting ChatGPT and Gemini prospect research directly into the Streamlit outreach pipeline.",
     metricBadge: "Local MCP Integration",
@@ -210,6 +217,7 @@ export const PROJECTS: ProjectData[] = [
     category: "Production Agency Web Presence",
     date: "Jul 2026",
     status: "Live",
+    thumbnail: "/projects/pp5-website.jpg",
     summary:
       "Built and deployed the official agency website with Next.js, TypeScript, EmailJS, and Netlify—indexed on Google and Brave Search.",
     metricBadge: "Google & Brave Indexed",
@@ -234,6 +242,7 @@ export const PROJECTS: ProjectData[] = [
     category: "Interactive 7-Section Showcase",
     date: "Jun 2026",
     status: "Live",
+    thumbnail: "/projects/personal-portfolio.jpg",
     summary:
       "High-craft 60fps portfolio combining Next.js 16, GSAP ScrollTrigger, Framer Motion, Lenis smooth scroll, and a live Gemini 3.5 Flash Lite AI Interview.",
     metricBadge: "60fps GSAP + Gemini 3.5",
@@ -267,6 +276,7 @@ export const PROJECTS: ProjectData[] = [
     category: "Browser Productivity Extension",
     date: "Nov 2026",
     status: "Completed",
+    thumbnail: "/projects/chatgpt-chrome-extension.jpg",
     summary:
       "AI-assisted Chrome extension built to streamline navigation, organization, and repetitive workflows inside long ChatGPT conversations.",
     metricBadge: "Browser Workflow Tool",
@@ -291,6 +301,7 @@ export const PROJECTS: ProjectData[] = [
     category: "Supervised ML & Team Capstone",
     date: "Apr – May 2026",
     status: "Completed",
+    thumbnail: "/projects/startup-success-prediction.jpg",
     summary:
       "Led a 5-intern team at Prinston Smart Engineers modeling ~900 U.S. Kaggle startup records across XGBoost, Random Forest, and SVM with Streamlit.",
     metricBadge: "5-Intern Team · ~900 Records",
@@ -322,6 +333,7 @@ export const PROJECTS: ProjectData[] = [
     category: "Deep Reinforcement Learning",
     date: "Dec 2025 – Jan 2026",
     status: "Completed",
+    thumbnail: "/projects/traffic-signal-dqn.jpg",
     summary:
       "PyTorch Deep Q-Network (DQN) traffic controller benchmarked against rule-based timing in SUMO/TraCI with emergency-vehicle prioritization.",
     metricBadge: "PyTorch DQN + SUMO/TraCI",
@@ -346,6 +358,7 @@ export const PROJECTS: ProjectData[] = [
     category: "Containerized ML Inference Service",
     date: "Nov 2025",
     status: "Completed",
+    thumbnail: "/projects/online-course-prediction.jpg",
     summary:
       "Supervised ML classification service (XGBoost & SVM) wrapped in a FastAPI inference.py endpoint and packaged cleanly in Docker.",
     metricBadge: "FastAPI + Docker Inference",
