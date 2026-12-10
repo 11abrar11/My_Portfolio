@@ -56,7 +56,14 @@ function buildGeminiContents(messages: IncomingMessage[]): GeminiContent[] {
 
 const PRIMARY_MODEL = process.env.GEMINI_MODEL?.trim() || "gemini-3.5-flash-lite";
 const MODEL_CANDIDATES = Array.from(
-  new Set([PRIMARY_MODEL, "gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3.8-flash"])
+  new Set([
+    PRIMARY_MODEL,
+    "gemini-3.5-flash-lite",
+    "gemini-flash-lite-latest",
+    "gemini-3-flash-preview",
+    "gemini-3.8-flash",
+    "gemini-3.6-flash",
+  ])
 );
 const RETRYABLE_STATUSES = new Set([404, 429, 500, 502, 503, 504]);
 
@@ -96,11 +103,11 @@ async function callGeminiModel(
         generationConfig: {
           maxOutputTokens: 1536,
           thinkingConfig: {
-            thinkingLevel: "low",
+            thinkingLevel: "minimal",
           },
         },
       }),
-      signal: AbortSignal.timeout(12000),
+      signal: AbortSignal.timeout(7000),
     });
 
     if (!geminiRes.ok) {
