@@ -2,6 +2,9 @@ export interface ExperienceEntry {
   id: string;
   role: string;
   company: string;
+  logoSrc: string;
+  logoAlt: string;
+  badgeSuffix?: string;
   period: string;
   highlights: string[];
   stack: string[];
@@ -19,6 +22,8 @@ export interface CredentialEntry {
   id: string;
   title: string;
   issuer: string;
+  logoSrc: string;
+  logoAlt: string;
   detailLabel: string;
   detailValue: string;
 }
@@ -28,6 +33,9 @@ export const WORK_EXPERIENCE: ExperienceEntry[] = [
     id: "pp5-ai-intern",
     role: "Artificial Intelligence Intern",
     company: "PP5 Media Solutions",
+    logoSrc: "/logos/pp5.png",
+    logoAlt: "PP5 Media Solutions logo",
+    badgeSuffix: "Media Solutions",
     period: "Jun 2026 – Dec 2026",
     highlights: [
       "Engineered full-stack software, internal workflow systems, and AI business automation using Python, FastAPI, Next.js, TypeScript, and PostgreSQL.",
@@ -40,6 +48,8 @@ export const WORK_EXPERIENCE: ExperienceEntry[] = [
     id: "prinston-ds-intern",
     role: "Data Science Intern",
     company: "Prinston Smart Engineers",
+    logoSrc: "/logos/prinston.png",
+    logoAlt: "Prinston Smart Engineers logo",
     period: "Jan 2026 – May 2026",
     highlights: [
       "Led a 5-intern engineering team building Startup Success Prediction on ~900 U.S. Kaggle startup records.",
@@ -79,6 +89,8 @@ export const VERIFIED_CREDENTIALS: CredentialEntry[] = [
     id: "google-ai-cert",
     title: "Google AI Professional Certificate",
     issuer: "Google",
+    logoSrc: "/logos/google.svg",
+    logoAlt: "Google logo",
     detailLabel: "Credential ID",
     detailValue: "072FTPFQ5F2G",
   },
@@ -86,6 +98,8 @@ export const VERIFIED_CREDENTIALS: CredentialEntry[] = [
     id: "ibm-rag-agentic-cert",
     title: "IBM RAG and Agentic AI Professional Certificate",
     issuer: "IBM",
+    logoSrc: "/logos/ibm.svg",
+    logoAlt: "IBM logo",
     detailLabel: "Credential ID",
     detailValue: "7UWVUXOW6YJM",
   },
@@ -93,6 +107,8 @@ export const VERIFIED_CREDENTIALS: CredentialEntry[] = [
     id: "duolingo-english",
     title: "Duolingo English Test",
     issuer: "Duolingo",
+    logoSrc: "/logos/duolingo.svg",
+    logoAlt: "Duolingo logo",
     detailLabel: "Verified Score",
     detailValue: "130",
   },

@@ -1,10 +1,11 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Award, Briefcase, GraduationCap, ShieldCheck } from "lucide-react";
+import { Award, Briefcase, GraduationCap } from "lucide-react";
 import {
   EDUCATION_LIST,
   VERIFIED_CREDENTIALS,
@@ -87,7 +88,22 @@ export function Timeline() {
                       <span className="exp-track-node" aria-hidden="true" />
                       <div className="exp-card-top">
                         <span className="exp-period">{job.period}</span>
-                        <span className="exp-company-tag">{job.company}</span>
+                        <div className="exp-company-badge" title={job.company}>
+                          <Image
+                            src={job.logoSrc}
+                            alt={job.logoAlt}
+                            width={108}
+                            height={36}
+                            className={`exp-company-logo ${
+                              job.badgeSuffix ? "is-compact" : "is-full"
+                            }`}
+                          />
+                          {job.badgeSuffix ? (
+                            <span className="exp-company-suffix">{job.badgeSuffix}</span>
+                          ) : (
+                            <span className="sr-only">{job.company}</span>
+                          )}
+                        </div>
                       </div>
                       <h4 className="exp-role">{job.role}</h4>
 
@@ -139,8 +155,16 @@ export function Timeline() {
                 {VERIFIED_CREDENTIALS.map((cred) => (
                   <article key={cred.id} className="exp-cred-card">
                     <div className="exp-cred-top">
-                      <div className="exp-cred-icon">
-                        <ShieldCheck className="w-3.5 h-3.5 text-blue-600" />
+                      <div className="exp-cred-logo-wrap">
+                        <Image
+                          src={cred.logoSrc}
+                          alt={cred.logoAlt}
+                          width={48}
+                          height={24}
+                          className={`exp-cred-logo ${
+                            cred.issuer === "IBM" ? "is-wide" : "is-square"
+                          }`}
+                        />
                       </div>
                       <span className="exp-cred-issuer">{cred.issuer}</span>
                     </div>
