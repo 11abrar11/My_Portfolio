@@ -1,24 +1,20 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Manrope, Cormorant_Garamond } from "next/font/google";
 import localFont from "next/font/local";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
+const spaceGrotesk = localFont({
+  src: "./fonts/SpaceGrotesk-Variable.woff2",
   variable: "--font-space-grotesk",
-  subsets: ["latin"],
+  weight: "300 700",
+  display: "swap",
 });
 
-const manrope = Manrope({
+const manrope = localFont({
+  src: "./fonts/Manrope-Variable.woff2",
   variable: "--font-manrope",
-  subsets: ["latin"],
-});
-
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
+  weight: "200 800",
+  display: "swap",
 });
 
 const hallrack = localFont({
@@ -68,7 +64,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${manrope.variable} ${cormorant.variable} ${hallrack.variable} antialiased dark`}
+      className={`${spaceGrotesk.variable} ${manrope.variable} ${hallrack.variable} antialiased dark`}
     >
       <body className="min-h-screen flex flex-col font-sans selection:bg-blue-500/30">
         <SmoothScroll>{children}</SmoothScroll>
