@@ -9,7 +9,7 @@ export interface SuggestedPrompt {
 }
 
 export const INTRO_GREETING =
-  `Hi, I'm **Abrar AI** — trained on Mohammed Abrar Hussain's verified engineering work across **PP5 Media Solutions**, **Prinston Smart Engineers**, and **12 shipped projects**.\n\nAsk me anything about my architecture decisions (from **StudioSpark** and the **AI Voice Agent** to the **PP5 Portal**), my 10-step PRD-to-deployment workflow, or what roles I'm targeting.`;
+  `Hi, I'm **Abrar AI** — trained on Mohammed Abrar Hussain's verified engineering work across **PP5 Media Solutions**, **Prinston Smart Engineers**, and **12 core engineering projects**.\n\nAsk me anything about my architecture decisions (from **StudioSpark** and the **AI Voice Agent** to the **PP5 Portal**), my 10-step PRD-to-deployment workflow, or what roles I'm targeting.`;
 
 export const SUGGESTED_PROMPTS: SuggestedPrompt[] = [
   {
