@@ -180,14 +180,6 @@ export function Contact() {
                 >
                   GitHub
                 </a>
-                <a
-                  href="https://www.mohammedabrarhussain.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="funky-social-link"
-                >
-                  mohammedabrarhussain.com
-                </a>
               </div>
             </div>
 
