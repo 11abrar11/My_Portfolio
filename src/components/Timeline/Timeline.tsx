@@ -136,12 +136,23 @@ export function Timeline() {
               <div className="exp-edu-stack">
                 {EDUCATION_LIST.map((edu) => (
                   <article key={edu.id} className="exp-edu-card">
-                    <div className="exp-edu-top">
-                      <span className="exp-period">{edu.period}</span>
-                      <span className="exp-metric-pill">{edu.metric}</span>
+                    <div className="exp-edu-logo-wrap">
+                      <Image
+                        src={edu.logoSrc}
+                        alt={edu.logoAlt}
+                        width={44}
+                        height={44}
+                        className="exp-edu-logo"
+                      />
                     </div>
-                    <h4 className="exp-edu-degree">{edu.degree}</h4>
-                    <p className="exp-edu-inst">{edu.institution}</p>
+                    <div className="exp-edu-content">
+                      <div className="exp-edu-top">
+                        <span className="exp-period">{edu.period}</span>
+                        <span className="exp-metric-pill">{edu.metric}</span>
+                      </div>
+                      <h4 className="exp-edu-degree">{edu.degree}</h4>
+                      <p className="exp-edu-inst">{edu.institution}</p>
+                    </div>
                   </article>
                 ))}
               </div>

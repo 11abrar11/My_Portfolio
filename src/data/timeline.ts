@@ -14,6 +14,8 @@ export interface EducationEntry {
   id: string;
   degree: string;
   institution: string;
+  logoSrc: string;
+  logoAlt: string;
   period: string;
   metric: string;
 }
@@ -65,6 +67,8 @@ export const EDUCATION_LIST: EducationEntry[] = [
     id: "btech-cse",
     degree: "B.Tech in Computer Science & Engineering",
     institution: "HKBK College of Engineering · VTU, Bengaluru",
+    logoSrc: "/logos/hkbk.jpeg",
+    logoAlt: "HKBK College of Engineering logo",
     period: "2022 – 2026",
     metric: "CGPA: 8.13",
   },
@@ -72,6 +76,8 @@ export const EDUCATION_LIST: EducationEntry[] = [
     id: "puc-pcmc",
     degree: "Pre-University (PCMC)",
     institution: "Falcon PU College",
+    logoSrc: "/logos/falcon.webp",
+    logoAlt: "Falcon Group of Institutions logo",
     period: "2020 – 2022",
     metric: "Score: 84%",
   },
@@ -79,6 +85,8 @@ export const EDUCATION_LIST: EducationEntry[] = [
     id: "sslc",
     degree: "Secondary Education (SSLC)",
     institution: "New Noble English High School",
+    logoSrc: "/logos/new-noble.jpg",
+    logoAlt: "New Noble High School logo",
     period: "Completed 2020",
     metric: "Score: 86.56%",
   },
