@@ -352,6 +352,33 @@
   gap: 0.4rem;
 }
 
+.exp-cred-card.is-link {
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.24s ease,
+    box-shadow 0.28s ease,
+    background-color 0.24s ease;
+}
+
+.exp-cred-card.is-link:hover,
+.exp-cred-card.is-link:focus-visible {
+  transform: translate3d(0, -4px, 0);
+  border-color: rgba(37, 99, 235, 0.42);
+  background-color: #fafcff;
+  box-shadow:
+    0 12px 26px -6px rgba(37, 99, 235, 0.18),
+    0 4px 12px rgba(15, 23, 42, 0.05);
+  outline: none;
+}
+
+.exp-cred-card.is-link:focus-visible {
+  box-shadow:
+    0 0 0 2px rgba(37, 99, 235, 0.35),
+    0 12px 26px -6px rgba(37, 99, 235, 0.18);
+}
+
 .exp-cred-top {
   display: flex;
   align-items: center;
@@ -370,6 +397,15 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.24s ease;
+}
+
+.exp-cred-card.is-link:hover .exp-cred-logo-wrap,
+.exp-cred-card.is-link:focus-visible .exp-cred-logo-wrap {
+  border-color: rgba(37, 99, 235, 0.28);
+  transform: scale(1.05);
 }
 
 .exp-cred-logo {
@@ -386,12 +422,33 @@
   height: 13px;
 }
 
+.exp-cred-issuer-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
 .exp-cred-issuer {
   font-family: var(--font-space-grotesk), sans-serif;
   font-size: 0.6rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  color: #1d4ed8;
+}
+
+.exp-cred-arrow {
+  width: 12px;
+  height: 12px;
+  color: rgba(29, 78, 216, 0.55);
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.24s ease;
+}
+
+.exp-cred-card.is-link:hover .exp-cred-arrow,
+.exp-cred-card.is-link:focus-visible .exp-cred-arrow {
+  transform: translate3d(2px, -2px, 0);
   color: #1d4ed8;
 }
 

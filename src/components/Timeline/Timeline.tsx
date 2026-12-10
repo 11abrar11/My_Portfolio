@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Award, Briefcase, GraduationCap } from "lucide-react";
+import { ArrowUpRight, Award, Briefcase, GraduationCap } from "lucide-react";
 import {
   EDUCATION_LIST,
   VERIFIED_CREDENTIALS,
@@ -163,35 +163,63 @@ export function Timeline() {
               </div>
 
               <div className="exp-cred-grid">
-                {VERIFIED_CREDENTIALS.map((cred) => (
-                  <article key={cred.id} className="exp-cred-card">
-                    <div className="exp-cred-top">
-                      <div className="exp-cred-logo-wrap">
-                        <Image
-                          src={cred.logoSrc}
-                          alt={cred.logoAlt}
-                          width={48}
-                          height={24}
-                          className={`exp-cred-logo ${
-                            cred.issuer === "IBM" ? "is-wide" : "is-square"
-                          }`}
-                        />
+                {VERIFIED_CREDENTIALS.map((cred) => {
+                  const cardContent = (
+                    <>
+                      <div className="exp-cred-top">
+                        <div className="exp-cred-logo-wrap">
+                          <Image
+                            src={cred.logoSrc}
+                            alt={cred.logoAlt}
+                            width={48}
+                            height={24}
+                            className={`exp-cred-logo ${
+                              cred.issuer === "IBM" ? "is-wide" : "is-square"
+                            }`}
+                          />
+                        </div>
+                        <span className="exp-cred-issuer-wrap">
+                          <span className="exp-cred-issuer">{cred.issuer}</span>
+                          {cred.verifyUrl && (
+                            <ArrowUpRight className="exp-cred-arrow" aria-hidden="true" />
+                          )}
+                        </span>
                       </div>
-                      <span className="exp-cred-issuer">{cred.issuer}</span>
-                    </div>
 
-                    <h4 className="exp-cred-title">{cred.title}</h4>
+                      <h4 className="exp-cred-title">{cred.title}</h4>
 
-                    <div className="exp-cred-badge">
-                      <span className="exp-cred-badge-label">
-                        {cred.detailLabel}
-                      </span>
-                      <span className="exp-cred-badge-value">
-                        {cred.detailValue}
-                      </span>
-                    </div>
-                  </article>
-                ))}
+                      <div className="exp-cred-badge">
+                        <span className="exp-cred-badge-label">
+                          {cred.detailLabel}
+                        </span>
+                        <span className="exp-cred-badge-value">
+                          {cred.detailValue}
+                        </span>
+                      </div>
+                    </>
+                  );
+
+                  if (cred.verifyUrl) {
+                    return (
+                      <a
+                        key={cred.id}
+                        href={cred.verifyUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`Verify ${cred.title} on Coursera (opens in a new tab)`}
+                        className="exp-cred-card is-link"
+                      >
+                        {cardContent}
+                      </a>
+                    );
+                  }
+
+                  return (
+                    <article key={cred.id} className="exp-cred-card">
+                      {cardContent}
+                    </article>
+                  );
+                })}
               </div>
             </div>
           </div>

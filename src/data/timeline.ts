@@ -28,6 +28,7 @@ export interface CredentialEntry {
   logoAlt: string;
   detailLabel: string;
   detailValue: string;
+  verifyUrl?: string;
 }
 
 export const WORK_EXPERIENCE: ExperienceEntry[] = [
@@ -101,6 +102,7 @@ export const VERIFIED_CREDENTIALS: CredentialEntry[] = [
     logoAlt: "Google logo",
     detailLabel: "Credential ID",
     detailValue: "072FTPFQ5F2G",
+    verifyUrl: "https://www.coursera.org/account/accomplishments/professional-cert/072FTPFQ5F2G",
   },
   {
     id: "ibm-rag-agentic-cert",
@@ -110,6 +112,7 @@ export const VERIFIED_CREDENTIALS: CredentialEntry[] = [
     logoAlt: "IBM logo",
     detailLabel: "Credential ID",
     detailValue: "7UWVUXOW6YJM",
+    verifyUrl: "https://www.coursera.org/account/accomplishments/specialization/7UWVUXOW6YJM",
   },
   {
     id: "duolingo-english",
