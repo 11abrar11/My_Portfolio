@@ -16,6 +16,11 @@ export function CustomCursor() {
   const hoveringRef = useRef(false);
 
   useEffect(() => {
+    const isTouchOrMobile =
+      window.matchMedia("(pointer: coarse), (hover: none)").matches ||
+      window.innerWidth < 1024;
+    if (isTouchOrMobile) return;
+
     const updateMousePosition = (e: MouseEvent) => {
       dotX.set(e.clientX - 4);
       dotY.set(e.clientY - 4);

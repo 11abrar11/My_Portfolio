@@ -484,3 +484,26 @@
   color: #0f172a;
   word-break: break-word;
 }
+
+/* Mobile-only (< 1024px) tuning — desktop styles remain completely untouched */
+@media (max-width: 1023px) {
+  .exp-stage {
+    padding: 4.75rem 1.1rem 3rem;
+  }
+
+  .exp-cred-card.is-link:active {
+    transform: scale(0.98);
+    border-color: rgba(37, 99, 235, 0.45);
+    background-color: #fafcff;
+  }
+}
+
+@media (max-width: 639px) {
+  .exp-company-logo.is-full {
+    height: 22px;
+  }
+
+  .exp-track-wrap {
+    padding-left: 1.1rem;
+  }
+}

@@ -39,12 +39,12 @@ a, button, input, textarea, select {
   transition: opacity 0.3s ease;
 }
 
-/* Hide on smaller screens */
-@media (max-width: 768px) {
+/* Hide on touchscreens, phones & tablets (< 1024px) */
+@media (hover: none), (pointer: coarse), (max-width: 1023px) {
   body, a, button, input, textarea, select {
     cursor: auto !important;
   }
   .custom-cursor-dot, .custom-cursor-glow {
-    display: none;
+    display: none !important;
   }
 }

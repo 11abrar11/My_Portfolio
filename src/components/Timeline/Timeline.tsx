@@ -17,6 +17,7 @@ gsap.registerPlugin(ScrollTrigger);
 export function Timeline() {
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const trackWrapRef = useRef<HTMLDivElement>(null);
   const trackFillRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
@@ -43,6 +44,45 @@ export function Timeline() {
           tween.scrollTrigger?.kill();
           tween.kill();
         };
+      });
+
+      // Mobile-only (< 1024px): keep vertical track progress + staggered reveals smooth without altering desktop
+      mm.add("(max-width: 1023px) and (prefers-reduced-motion: no-preference)", () => {
+        if (trackWrapRef.current && trackFillRef.current) {
+          gsap.set(trackFillRef.current, { scaleY: 0, transformOrigin: "top" });
+          gsap.to(trackFillRef.current, {
+            scaleY: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: trackWrapRef.current,
+              start: "top 75%",
+              end: "bottom 65%",
+              scrub: 0.35,
+            },
+          });
+        }
+
+        const cards = gsap.utils.toArray<HTMLElement>(
+          ".exp-card, .exp-edu-card, .exp-cred-card",
+          sectionRef.current
+        );
+        cards.forEach((card) => {
+          gsap.fromTo(
+            card,
+            { opacity: 0, y: 20 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.5,
+              ease: "power3.out",
+              scrollTrigger: {
+                trigger: card,
+                start: "top 88%",
+                once: true,
+              },
+            }
+          );
+        });
       });
 
       return () => mm.revert();
@@ -74,7 +114,7 @@ export function Timeline() {
                 <h3>Work Experience</h3>
               </div>
 
-              <div className="exp-track-wrap">
+              <div ref={trackWrapRef} className="exp-track-wrap">
                 <div className="exp-track-base" aria-hidden="true" />
                 <div
                   ref={trackFillRef}

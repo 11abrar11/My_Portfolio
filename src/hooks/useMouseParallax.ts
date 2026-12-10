@@ -14,7 +14,8 @@ export function useMouseParallax<T extends HTMLElement>(
   useEffect(() => {
     const prefersReducedMotion =
       typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.matchMedia("(prefers-reduced-motion: reduce), (pointer: coarse), (hover: none)")
+        .matches;
 
     if (prefersReducedMotion) return;
 

@@ -295,9 +295,35 @@
   color: rgba(255, 255, 255, 0.72);
 }
 
+@media (max-width: 1023px) {
+  .contact-stage {
+    padding: 4.75rem 1.1rem 0;
+  }
+
+  .contact-container {
+    padding-bottom: 1.75rem;
+  }
+
+  /* 16px prevents iOS Safari automatic zoom when tapping inputs */
+  .funky-input-group input,
+  .funky-input-group textarea {
+    font-size: 16px;
+  }
+
+  .funky-social-link:active {
+    transform: translate3d(4px, 0, 0);
+    color: #ffffff;
+  }
+
+  .funky-submit-btn:active:not(:disabled) {
+    transform: scale(0.98);
+    background: #7dd3fc;
+  }
+}
+
 @media (max-width: 768px) {
   .contact-funky-header,
   .contact-funky-form-wrap {
-    padding: 2.25rem 1.5rem;
+    padding: 2rem 1.35rem;
   }
 }

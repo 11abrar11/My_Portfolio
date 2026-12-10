@@ -545,3 +545,41 @@
     animation: none !important;
   }
 }
+
+/* Mobile-only (< 1024px) responsiveness — desktop styles remain unchanged */
+@media (max-width: 1023px) {
+  .interview-stage {
+    padding: 4.75rem 1.15rem 3rem;
+  }
+
+  .interview-inner {
+    gap: 1.5rem;
+  }
+
+  .interview-left-col {
+    gap: 1.15rem;
+  }
+
+  .interview-prompts-left {
+    padding-top: 0.5rem;
+  }
+
+  .interview-prompt-chip:active:not(:disabled) {
+    transform: scale(0.97);
+    background: rgba(37, 99, 235, 0.26);
+    border-color: rgba(96, 165, 250, 0.55);
+  }
+
+  .interview-chat-window {
+    height: min(460px, 64svh);
+    min-height: 360px;
+  }
+
+  .interview-input {
+    font-size: 16px;
+  }
+
+  .interview-send-btn:active:not(:disabled) {
+    transform: scale(0.94);
+  }
+}

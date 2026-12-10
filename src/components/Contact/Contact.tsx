@@ -59,6 +59,27 @@ export function Contact() {
         };
       });
 
+      // Mobile-only (< 1024px) smooth ticket reveal without overriding desktop sticky stage
+      mm.add("(max-width: 1023px) and (prefers-reduced-motion: no-preference)", () => {
+        if (!containerRef.current) return;
+        gsap.fromTo(
+          containerRef.current,
+          { opacity: 0.2, y: 24, scale: 0.97 },
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.6,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: containerRef.current,
+              start: "top 86%",
+              once: true,
+            },
+          }
+        );
+      });
+
       return () => mm.revert();
     },
     { scope: sectionRef }
@@ -79,7 +100,12 @@ export function Contact() {
   const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-10deg", "10deg"]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!containerRef.current) return;
+    if (
+      !containerRef.current ||
+      window.matchMedia("(pointer: coarse), (hover: none)").matches
+    ) {
+      return;
+    }
     const rect = containerRef.current.getBoundingClientRect();
     const mouseX = (e.clientX - rect.left) / rect.width - 0.5;
     const mouseY = (e.clientY - rect.top) / rect.height - 0.5;

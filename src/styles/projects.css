@@ -807,3 +807,44 @@
   background: #7dd3fc;
   transform: translate3d(0, -1px, 0);
 }
+
+/* Mobile-only (< 1024px) responsiveness — desktop stack remains untouched */
+@media (max-width: 1023px) {
+  .projects-stage {
+    padding: 4.75rem 1.15rem 3.25rem;
+  }
+
+  .projects-mobile-heading {
+    font-size: clamp(1.65rem, 6.5vw, 2.15rem);
+  }
+
+  .project-mobile-card {
+    transition:
+      transform 0.22s ease,
+      border-color 0.22s ease;
+  }
+
+  .project-mobile-card:active {
+    transform: scale(0.985);
+    border-color: rgba(56, 189, 248, 0.55);
+  }
+}
+
+@media (max-width: 639px) {
+  .project-modal-box {
+    max-height: 90svh;
+    border-radius: 18px;
+  }
+
+  .project-modal-header,
+  .project-modal-body,
+  .project-modal-footer {
+    padding-left: 1.1rem;
+    padding-right: 1.1rem;
+  }
+
+  .project-modal-arch-node {
+    padding: 0.42rem 0.65rem;
+    font-size: 0.68rem;
+  }
+}

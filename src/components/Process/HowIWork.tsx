@@ -221,6 +221,57 @@ export function HowIWork() {
         };
       });
 
+      // Mobile-only (< 1024px): keep 01 visible and light up glowing arrows + cards smoothly on scroll
+      mm.add("(max-width: 1023px) and (prefers-reduced-motion: no-preference)", () => {
+        const items = gsap.utils.toArray<HTMLElement>(
+          ".process-mobile-item",
+          sectionRef.current
+        );
+
+        items.forEach((item, idx) => {
+          const card = item.querySelector<HTMLElement>(".process-step-col");
+          const prevArrow =
+            idx > 0
+              ? items[idx - 1].querySelector<HTMLElement>(".process-mobile-arrow")
+              : null;
+
+          if (!card || idx === 0) return;
+
+          gsap.set(card, { opacity: 0, y: 18 });
+          if (prevArrow) {
+            gsap.set(prevArrow, { opacity: 0.2, scaleY: 0.5, transformOrigin: "top center" });
+          }
+
+          const tl = gsap.timeline({
+            scrollTrigger: {
+              trigger: item,
+              start: "top 86%",
+              once: true,
+            },
+          });
+
+          if (prevArrow) {
+            tl.to(prevArrow, {
+              opacity: 1,
+              scaleY: 1,
+              duration: 0.28,
+              ease: "power2.out",
+            });
+          }
+
+          tl.to(
+            card,
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.45,
+              ease: "power3.out",
+            },
+            prevArrow ? "-=0.08" : 0
+          );
+        });
+      });
+
       return () => mm.revert();
     },
     { scope: sectionRef }
@@ -421,7 +472,8 @@ export function HowIWork() {
 
                 {idx < PROCESS_STEPS.length - 1 && (
                   <div className="process-mobile-arrow" aria-hidden="true">
-                    <ArrowRight className="w-4 h-4 rotate-90 text-[#d4b47c]" />
+                    <span className="process-mobile-arrow-line" />
+                    <ArrowRight className="w-3.5 h-3.5 rotate-90 text-[#d9b97e] -mt-1" />
                   </div>
                 )}
               </div>

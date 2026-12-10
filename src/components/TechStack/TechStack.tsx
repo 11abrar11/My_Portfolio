@@ -1,6 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   Activity,
   Box,
@@ -23,6 +26,8 @@ import {
   Workflow,
 } from "lucide-react";
 import { FallbackIconKind, TECH_CATEGORIES, TechSkill } from "@/data/tech-stack";
+
+gsap.registerPlugin(ScrollTrigger);
 
 function renderFallbackIcon(kind?: FallbackIconKind) {
   const cls = "w-4 h-4 text-slate-200";
@@ -107,11 +112,44 @@ function TechIcon({ skill }: { skill: TechSkill }) {
 }
 
 export function TechStack() {
+  const sectionRef = useRef<HTMLElement>(null);
   const topCategories = TECH_CATEGORIES.slice(0, 2);
   const bottomCategories = TECH_CATEGORIES.slice(2, 5);
 
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+
+      // Mobile-only card entrance choreography; desktop >= 1024px untouched
+      mm.add("(max-width: 1023px) and (prefers-reduced-motion: no-preference)", () => {
+        const cards = gsap.utils.toArray<HTMLElement>(".tech-group-card", sectionRef.current);
+        cards.forEach((card) => {
+          gsap.fromTo(
+            card,
+            { opacity: 0, y: 22, scale: 0.98 },
+            {
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              duration: 0.52,
+              ease: "power3.out",
+              scrollTrigger: {
+                trigger: card,
+                start: "top 88%",
+                once: true,
+              },
+            }
+          );
+        });
+      });
+
+      return () => mm.revert();
+    },
+    { scope: sectionRef }
+  );
+
   return (
-    <section id="tech-stack" className="tech-section">
+    <section ref={sectionRef} id="tech-stack" className="tech-section">
       <div className="tech-stage">
         <div className="tech-container">
           <div className="tech-header">

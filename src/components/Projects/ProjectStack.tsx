@@ -122,6 +122,32 @@ export function ProjectStack() {
         };
       });
 
+      // Mobile-only (< 1024px) smooth card reveals without changing desktop pinned scrub
+      mm.add("(max-width: 1023px) and (prefers-reduced-motion: no-preference)", () => {
+        const mobileCards = gsap.utils.toArray<HTMLElement>(
+          ".project-mobile-card",
+          sectionRef.current
+        );
+        mobileCards.forEach((card) => {
+          gsap.fromTo(
+            card,
+            { opacity: 0, y: 26, scale: 0.96 },
+            {
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              duration: 0.55,
+              ease: "power3.out",
+              scrollTrigger: {
+                trigger: card,
+                start: "top 88%",
+                once: true,
+              },
+            }
+          );
+        });
+      });
+
       return () => mm.revert();
     },
     { scope: sectionRef }

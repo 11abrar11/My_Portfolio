@@ -112,6 +112,10 @@
 }
 
 @media (max-width: 920px) {
+  .navbar-container {
+    padding: 0 1.15rem;
+  }
+
   .navbar-cta {
     display: none;
   }

@@ -186,3 +186,15 @@
     transition: none !important;
   }
 }
+
+/* Mobile-only (< 1024px) comfort and tap micro-feedback */
+@media (max-width: 1023px) {
+  .tech-stage {
+    padding: 4.5rem 1.15rem 3rem;
+  }
+
+  .tech-chip:active {
+    transform: scale(0.96);
+    border-color: rgba(56, 189, 248, 0.45);
+  }
+}

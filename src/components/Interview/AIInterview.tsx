@@ -39,6 +39,7 @@ function getTimestamp(): string {
 export function AIInterview() {
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const chatWindowRef = useRef<HTMLDivElement>(null);
   const chatScrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -123,8 +124,33 @@ export function AIInterview() {
         },
       });
 
+      const mm = gsap.matchMedia();
+
+      // Phone-only entrance reveal without changing desktop layout/sticky stage
+      mm.add("(max-width: 1023px) and (prefers-reduced-motion: no-preference)", () => {
+        if (chatWindowRef.current) {
+          gsap.fromTo(
+            chatWindowRef.current,
+            { opacity: 0.25, y: 24, scale: 0.96 },
+            {
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              duration: 0.65,
+              ease: "power3.out",
+              scrollTrigger: {
+                trigger: chatWindowRef.current,
+                start: "top 86%",
+                once: true,
+              },
+            }
+          );
+        }
+      });
+
       return () => {
         entryTrigger.kill();
+        mm.revert();
       };
     },
     { scope: sectionRef }
@@ -245,7 +271,7 @@ export function AIInterview() {
           </div>
 
           {/* Right Side: Dark Frosted Glassmorphic Chat Window straddling White/Black */}
-          <div className="interview-chat-window">
+          <div ref={chatWindowRef} className="interview-chat-window">
             <div className="interview-chrome">
               <div className="interview-chrome-title">
                 <div className="interview-chrome-dp">
