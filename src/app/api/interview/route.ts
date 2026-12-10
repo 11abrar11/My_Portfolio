@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
-import { ABRAR_AI_SYSTEM_INSTRUCTION } from "@/data/abrar-ai-context";
+import {
+  buildDynamicSystemInstruction,
+  ContextMessage,
+} from "@/data/abrar-ai-context";
 
-interface IncomingMessage {
-  role: "user" | "assistant";
-  content: string;
-}
+type IncomingMessage = ContextMessage;
 
 interface GeminiContent {
   role: "user" | "model";
@@ -20,8 +20,8 @@ function sanitizeReply(text: string): string {
     .trim();
 }
 
-function buildGeminiContents(messages: IncomingMessage[]): GeminiContent[] {
-  const sanitized = messages
+function sanitizeMessages(messages: IncomingMessage[]): IncomingMessage[] {
+  return messages
     .filter(
       (m): m is IncomingMessage =>
         Boolean(m) &&
@@ -29,8 +29,11 @@ function buildGeminiContents(messages: IncomingMessage[]): GeminiContent[] {
         typeof m.content === "string" &&
         m.content.trim().length > 0
     )
-    .slice(-16);
+    .map((m) => ({ role: m.role, content: m.content.trim() }))
+    .slice(-8);
+}
 
+function buildGeminiContents(sanitized: IncomingMessage[]): GeminiContent[] {
   // Gemini generateContent expects the conversation to begin with a "user" turn.
   const firstUserIdx = sanitized.findIndex((m) => m.role === "user");
   if (firstUserIdx === -1) return [];
@@ -42,11 +45,11 @@ function buildGeminiContents(messages: IncomingMessage[]): GeminiContent[] {
     const geminiRole: "user" | "model" = msg.role === "user" ? "user" : "model";
     const last = contents[contents.length - 1];
     if (last && last.role === geminiRole) {
-      last.parts[0].text = `${last.parts[0].text}\n\n${msg.content.trim()}`;
+      last.parts[0].text = `${last.parts[0].text}\n\n${msg.content}`;
     } else {
       contents.push({
         role: geminiRole,
-        parts: [{ text: msg.content.trim() }],
+        parts: [{ text: msg.content }],
       });
     }
   }
@@ -82,6 +85,7 @@ interface GeminiAttemptResult {
 async function callGeminiModel(
   model: string,
   apiKey: string,
+  systemInstructionText: string,
   contents: GeminiContent[]
 ): Promise<GeminiAttemptResult> {
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
@@ -97,11 +101,11 @@ async function callGeminiModel(
       },
       body: JSON.stringify({
         systemInstruction: {
-          parts: [{ text: ABRAR_AI_SYSTEM_INSTRUCTION }],
+          parts: [{ text: systemInstructionText }],
         },
         contents,
         generationConfig: {
-          maxOutputTokens: 1536,
+          maxOutputTokens: 480,
           thinkingConfig: {
             thinkingLevel: "minimal",
           },
@@ -179,7 +183,8 @@ export async function POST(request: Request) {
     );
   }
 
-  const contents = buildGeminiContents(rawMessages as IncomingMessage[]);
+  const normalizedMessages = sanitizeMessages(rawMessages as IncomingMessage[]);
+  const contents = buildGeminiContents(normalizedMessages);
   if (contents.length === 0) {
     return NextResponse.json(
       { error: "At least one user message is required." },
@@ -187,10 +192,11 @@ export async function POST(request: Request) {
     );
   }
 
+  const systemInstructionText = buildDynamicSystemInstruction(normalizedMessages);
   let lastFailure: GeminiAttemptResult | null = null;
 
   for (const model of MODEL_CANDIDATES) {
-    const result = await callGeminiModel(model, apiKey, contents);
+    const result = await callGeminiModel(model, apiKey, systemInstructionText, contents);
     if (result.ok && result.reply) {
       return NextResponse.json({ reply: result.reply, model });
     }
